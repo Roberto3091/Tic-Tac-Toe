@@ -83,7 +83,7 @@ public class GameBoard {
     private void validatePosition(int position) {
         if (position < 0 || position >= cells.length) {
             throw new IllegalArgumentException(
-                    "Position must be between 0 and 8."
+                    "Position must be between 1 and 9."
             );
         }
     }
