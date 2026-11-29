@@ -21,7 +21,7 @@ public class TicTacToeGame {
     public void play() {
         while (true) {
             board.printBoard();
-            System.out.println("Player " + currentPlayer + ", choose a cell (0-8):");
+            System.out.println("Player " + currentPlayer + ", choose a cell (1-9):");
             int move = readMove();
 
             try {
@@ -54,12 +54,14 @@ public class TicTacToeGame {
             String input = scanner.nextLine().trim();
             try {
                 int position = Integer.parseInt(input);
-                if (position < 0 || position > 8) {
+                if (position < 1 || position > 9) {
                     throw new NumberFormatException();
                 }
-                return position;
+
+                return position -1;
+                
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid number from 0 to 8.");
+                System.out.println("Please enter a valid number from 1 to 9.");
             }
         }
     }

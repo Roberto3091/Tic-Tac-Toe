@@ -1,3 +1,4 @@
+
 package com.example.tictactoe;
 
 public class GameBoard {
@@ -17,9 +18,15 @@ public class GameBoard {
 
     public void placeMark(int position, char mark) {
         validatePosition(position);
+
+        if (mark != 'X' && mark != 'O') {
+            throw new IllegalArgumentException("Mark must be X or O.");
+        }
+
         if (!isCellEmpty(position)) {
             throw new IllegalArgumentException("Cell is already occupied.");
         }
+
         cells[position] = mark;
     }
 
@@ -39,13 +46,31 @@ public class GameBoard {
 
     public void printBoard() {
         System.out.println();
+
         for (int row = 0; row < 3; row++) {
             int start = row * 3;
-            System.out.printf(" %c | %c | %c \n", cells[start], cells[start + 1], cells[start + 2]);
+
+            for (int col = 0; col < 3; col++) {
+                int position = start + col;
+
+                char display = cells[position] == ' '
+                        ? (char) ('1' + position)
+                        : cells[position];
+
+                System.out.print(" " + display + " ");
+
+                if (col < 2) {
+                    System.out.print("|");
+                }
+            }
+
+            System.out.println();
+
             if (row < 2) {
                 System.out.println("---+---+---");
             }
         }
+
         System.out.println();
     }
 
@@ -57,7 +82,9 @@ public class GameBoard {
 
     private void validatePosition(int position) {
         if (position < 0 || position >= cells.length) {
-            throw new IllegalArgumentException("Position must be between 0 and 8.");
+            throw new IllegalArgumentException(
+                    "Position must be between 0 and 8."
+            );
         }
     }
 }
