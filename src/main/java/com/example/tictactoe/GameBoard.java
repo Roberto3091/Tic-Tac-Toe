@@ -1,0 +1,63 @@
+package com.example.tictactoe;
+
+public class GameBoard {
+    private final char[] cells;
+
+    public GameBoard() {
+        this.cells = new char[9];
+        for (int i = 0; i < cells.length; i++) {
+            cells[i] = ' ';
+        }
+    }
+
+    public boolean isCellEmpty(int position) {
+        validatePosition(position);
+        return cells[position] == ' ';
+    }
+
+    public void placeMark(int position, char mark) {
+        validatePosition(position);
+        if (!isCellEmpty(position)) {
+            throw new IllegalArgumentException("Cell is already occupied.");
+        }
+        cells[position] = mark;
+    }
+
+    public boolean isFull() {
+        for (char cell : cells) {
+            if (cell == ' ') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public char getCell(int position) {
+        validatePosition(position);
+        return cells[position];
+    }
+
+    public void printBoard() {
+        System.out.println();
+        for (int row = 0; row < 3; row++) {
+            int start = row * 3;
+            System.out.printf(" %c | %c | %c \n", cells[start], cells[start + 1], cells[start + 2]);
+            if (row < 2) {
+                System.out.println("---+---+---");
+            }
+        }
+        System.out.println();
+    }
+
+    public void reset() {
+        for (int i = 0; i < cells.length; i++) {
+            cells[i] = ' ';
+        }
+    }
+
+    private void validatePosition(int position) {
+        if (position < 0 || position >= cells.length) {
+            throw new IllegalArgumentException("Position must be between 0 and 8.");
+        }
+    }
+}

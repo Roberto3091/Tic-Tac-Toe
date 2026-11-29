@@ -1,0 +1,7 @@
+target/
+.idea/
+.vscode/
+*.class
+*.log
+src/main/java/com/example/tictactoe/oracleJdk-26/
+src/main/java/com/example/tictactoe/oracleJdk-26/
